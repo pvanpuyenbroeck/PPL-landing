@@ -1,0 +1,54 @@
+---
+import SectionLabel from './ui/SectionLabel.astro';
+
+const reviews = [
+	{
+		name: 'Marc V.',
+		location: 'Aalst',
+		text: 'Binnen een week wist ik exact welke premie ik kreeg. De installateur uit de regio was zeer professioneel en alles verliep vlot.',
+	},
+	{
+		name: 'Sofie D.',
+		location: 'Turnhout',
+		text: 'We waren bang dat we geen subsidie meer zouden krijgen door ons inkomen. Toch €1.500 premie én flinke besparing op onze factuur.',
+	},
+	{
+		name: 'Jan & Hilde M.',
+		location: 'Mechelen',
+		text: 'De 60-seconden check gaf ons direct duidelijkheid. Installatie door een erkend Rescert-installateur — alles onder één dak geregeld.',
+	},
+];
+---
+
+<section class="px-6 py-24 md:px-10">
+	<div class="mx-auto max-w-7xl">
+		<SectionLabel label="Ervaringen" dark />
+		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">WAT ANDERE VLAMINGEN ZEGGEN</h2>
+
+		<div class="-mx-6 flex gap-6 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+			{reviews.map((review) => (
+				<article class="border-dashed-custom min-w-[300px] shrink-0 rounded-3xl bg-white p-8 md:min-w-0">
+					<svg class="mb-6 h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.996 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11H10v10H0z" />
+					</svg>
+					<div class="mb-4 flex gap-0.5 text-primary" aria-label="5 van 5 sterren">
+						{Array.from({ length: 5 }).map(() => (
+							<svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+								<path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+							</svg>
+						))}
+					</div>
+					<blockquote class="text-sm leading-relaxed text-gray-600">"{review.text}"</blockquote>
+					<footer class="mt-6 border-t border-dashed border-gray-200 pt-4">
+						<p class="text-sm font-bold text-dark">{review.name}</p>
+						<p class="text-[10px] uppercase tracking-widest text-gray-400">{review.location}</p>
+					</footer>
+				</article>
+			))}
+		</div>
+
+		<p class="mt-10 text-center text-[10px] font-bold uppercase tracking-widest text-gray-500">
+			Installatie via een <span class="text-dark">erkend Rescert-installateur uit uw regio</span>
+		</p>
+	</div>
+</section>

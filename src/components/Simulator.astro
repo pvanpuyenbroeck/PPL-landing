@@ -1,0 +1,471 @@
+---
+---
+
+<div
+	id="simulator-root"
+	class="rounded-2xl border border-dashed-custom bg-white p-6 shadow-lg md:p-8"
+	data-current-step="1"
+>
+	<!-- Progress bar -->
+	<div class="mb-8">
+		<div class="mb-2 flex justify-between text-sm text-gray-500">
+			<span data-progress-label>Stap 1 van 6</span>
+			<span data-progress-percent>17%</span>
+		</div>
+		<div class="h-2 overflow-hidden rounded-full bg-beige">
+			<div
+				data-progress-fill
+				class="h-full rounded-full bg-primary transition-all duration-300 ease-out"
+				style="width: 17%"
+			></div>
+		</div>
+	</div>
+
+	<!-- Step 1: Heating source -->
+	<section data-step="1" class="sim-step">
+		<h3 class="text-xl font-semibold text-dark">Wat is uw huidige verwarmingsbron?</h3>
+		<p class="mt-2 text-gray-600">Kies de optie die het best past bij uw situatie.</p>
+		<div class="mt-6 grid gap-3">
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="gas">
+				<span class="font-medium">Gas</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="oil">
+				<span class="font-medium">Stookolie</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="electric">
+				<span class="font-medium">Pure Elektriciteit / Accumulatoren</span>
+			</button>
+		</div>
+	</section>
+
+	<!-- Step 2: Insulation -->
+	<section data-step="2" class="sim-step hidden">
+		<h3 class="text-xl font-semibold text-dark">Hoe goed is uw woning geïsoleerd?</h3>
+		<p class="mt-2 text-gray-600">Gebaseerd op uw EPC-label of inschatting.</p>
+		<div class="mt-6 grid gap-3">
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="good">
+				<span class="font-medium">Goed geïsoleerd</span>
+				<span class="mt-1 block text-sm text-gray-500">EPC A/B</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="medium">
+				<span class="font-medium">Matig geïsoleerd</span>
+				<span class="mt-1 block text-sm text-gray-500">EPC C/D</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="poor">
+				<span class="font-medium">Slecht / Niet geïsoleerd</span>
+				<span class="mt-1 block text-sm text-gray-500">EPC E/F</span>
+			</button>
+		</div>
+		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
+			← Vorige
+		</button>
+	</section>
+
+	<!-- Step 3: Household -->
+	<section data-step="3" class="sim-step hidden">
+		<h3 class="text-xl font-semibold text-dark">Wat is uw gezinssituatie?</h3>
+		<p class="mt-2 text-gray-600">Dit bepaalt de inkomensgrens voor uw premie.</p>
+		<div class="mt-6 grid gap-3">
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="household" data-value="single">
+				<span class="font-medium">Alleenstaande</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="household" data-value="couple">
+				<span class="font-medium">Koppel / Samenwonend</span>
+			</button>
+		</div>
+		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
+			← Vorige
+		</button>
+	</section>
+
+	<!-- Step 4: Income check (dynamic) -->
+	<section data-step="4" class="sim-step hidden">
+		<h3 class="text-xl font-semibold text-dark">Inkomenscheck 2026</h3>
+		<p class="mt-2 text-gray-600" data-income-question>
+			Is uw netto belastbaar jaarinkomen hoger of lager dan €42.340?
+		</p>
+		<div class="mt-6 grid gap-3">
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="income" data-value="below">
+				<span class="font-medium">Lager dan de grens</span>
+			</button>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="income" data-value="above">
+				<span class="font-medium">Hoger dan de grens</span>
+			</button>
+		</div>
+		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
+			← Vorige
+		</button>
+	</section>
+
+	<!-- Step 5: Location -->
+	<section data-step="5" class="sim-step hidden">
+		<h3 class="text-xl font-semibold text-dark">Waar moet de warmtepomp geplaatst worden?</h3>
+		<p class="mt-2 text-gray-600">Alleen voor woningen in Vlaanderen.</p>
+		<div class="mt-6 space-y-4">
+			<div>
+				<label for="postcode" class="block text-sm font-medium text-dark">Postcode</label>
+				<input
+					type="text"
+					id="postcode"
+					name="postcode"
+					inputmode="numeric"
+					maxlength="4"
+					placeholder="bv. 2800"
+					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+				/>
+			</div>
+			<div>
+				<label for="gemeente" class="block text-sm font-medium text-dark">Gemeente</label>
+				<input
+					type="text"
+					id="gemeente"
+					name="gemeente"
+					placeholder="bv. Mechelen"
+					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+				/>
+			</div>
+			<p data-location-error class="hidden text-sm text-red-600"></p>
+		</div>
+		<div class="mt-6 flex gap-4">
+			<button type="button" data-action="back" class="text-sm font-medium text-gray-600 hover:text-primary">
+				← Vorige
+			</button>
+			<button
+				type="button"
+				data-action="next-location"
+				class="flex-1 rounded-full bg-primary px-6 py-4 text-xs font-bold uppercase tracking-wide text-dark transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+				disabled
+			>
+				Volgende
+			</button>
+		</div>
+	</section>
+
+	<!-- Step 6: Lead capture -->
+	<section data-step="6" class="sim-step hidden">
+		<h3 class="text-xl font-semibold text-dark">Berekening afronden</h3>
+		<p class="mt-2 text-gray-600">Vul uw gegevens in om uw persoonlijke premieschatting te ontvangen.</p>
+		<form data-lead-form class="mt-6 space-y-4">
+			<div class="grid gap-4 sm:grid-cols-2">
+				<div>
+					<label for="firstName" class="block text-sm font-medium text-dark">Voornaam</label>
+					<input
+						type="text"
+						id="firstName"
+						name="firstName"
+						required
+						class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+					/>
+				</div>
+				<div>
+					<label for="lastName" class="block text-sm font-medium text-dark">Achternaam</label>
+					<input
+						type="text"
+						id="lastName"
+						name="lastName"
+						required
+						class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+					/>
+				</div>
+			</div>
+			<div>
+				<label for="email" class="block text-sm font-medium text-dark">E-mailadres</label>
+				<input
+					type="email"
+					id="email"
+					name="email"
+					required
+					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+				/>
+			</div>
+			<div>
+				<label for="phone" class="block text-sm font-medium text-dark">Telefoonnummer</label>
+				<input
+					type="tel"
+					id="phone"
+					name="phone"
+					required
+					placeholder="bv. 0470 12 34 56"
+					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+				/>
+			</div>
+			<label class="flex cursor-pointer items-start gap-3 rounded-xl border border-dark/10 bg-beige p-4">
+				<input type="checkbox" id="gdpr" name="gdpr" required class="mt-1 h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary" />
+				<span class="text-sm text-gray-600">
+					Ik ga akkoord dat mijn simulatie wordt gedeeld met een erkend installateur uit mijn regio voor een vrijblijvende rendementscheck.
+				</span>
+			</label>
+			<p data-form-error class="hidden text-sm text-red-600"></p>
+			<div class="flex gap-4">
+				<button type="button" data-action="back" class="text-sm font-medium text-gray-600 hover:text-primary">
+					← Vorige
+				</button>
+				<button
+					type="submit"
+					class="flex-1 rounded-full bg-primary px-6 py-4 text-xs font-bold uppercase tracking-wide text-dark transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+				>
+					Verzenden
+				</button>
+			</div>
+		</form>
+	</section>
+
+	<!-- Result screen -->
+	<section data-step="result" class="sim-step hidden text-center">
+		<div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/20">
+			<svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+			</svg>
+		</div>
+		<h3 data-result-headline class="text-xl font-bold text-dark md:text-2xl"></h3>
+		<p data-result-body class="mt-4 text-gray-600"></p>
+	</section>
+</div>
+
+<script>
+	const WEBHOOK_URL = 'https://n8n.jouwplatform.com/webhook/warmtepomp-lead';
+	const TOTAL_STEPS = 6;
+
+	type Heating = 'gas' | 'oil' | 'electric';
+	type Insulation = 'good' | 'medium' | 'poor';
+	type Household = 'single' | 'couple';
+
+	interface State {
+		heating?: Heating;
+		insulation?: Insulation;
+		household?: Household;
+		incomeAbove?: boolean;
+		postcode?: string;
+		gemeente?: string;
+		firstName?: string;
+		lastName?: string;
+		email?: string;
+		phone?: string;
+		gdpr?: boolean;
+	}
+
+	const state: State = {};
+	let currentStep = 1;
+
+	const root = document.getElementById('simulator-root')!;
+	const progressFill = root.querySelector<HTMLElement>('[data-progress-fill]')!;
+	const progressLabel = root.querySelector('[data-progress-label]')!;
+	const progressPercent = root.querySelector('[data-progress-percent]')!;
+	const incomeQuestion = root.querySelector('[data-income-question]')!;
+	const locationError = root.querySelector('[data-location-error]')!;
+	const formError = root.querySelector('[data-form-error]')!;
+	const resultHeadline = root.querySelector('[data-result-headline]')!;
+	const resultBody = root.querySelector('[data-result-body]')!;
+
+	const postcodeInput = root.querySelector<HTMLInputElement>('#postcode')!;
+	const gemeenteInput = root.querySelector<HTMLInputElement>('#gemeente')!;
+	const nextLocationBtn = root.querySelector<HTMLButtonElement>('[data-action="next-location"]')!;
+	const leadForm = root.querySelector<HTMLFormElement>('[data-lead-form]')!;
+
+	function isFlandersPostcode(postcode: string): boolean {
+		const num = parseInt(postcode, 10);
+		if (isNaN(num)) return false;
+		// Brussels 1000-1299 excluded; Flanders ranges
+		if (num >= 1000 && num <= 1299) return false;
+		if (num >= 1500 && num <= 3999) return true;
+		if (num >= 8000 && num <= 9999) return true;
+		return false;
+	}
+
+	function validatePostcode(value: string): boolean {
+		return /^[1-9]\d{3}$/.test(value) && isFlandersPostcode(value);
+	}
+
+	function validateEmail(value: string): boolean {
+		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+	}
+
+	function validatePhone(value: string): boolean {
+		const cleaned = value.replace(/\s/g, '');
+		return /^(\+32|0)4?\d{8}$/.test(cleaned) || /^0\d{8,9}$/.test(cleaned);
+	}
+
+	function updateProgress(step: number) {
+		const percent = step === 0 ? 100 : Math.round((step / TOTAL_STEPS) * 100);
+		progressFill.style.width = `${percent}%`;
+		progressLabel.textContent = step === 0 ? 'Voltooid' : `Stap ${step} van ${TOTAL_STEPS}`;
+		progressPercent.textContent = `${percent}%`;
+		root.dataset.currentStep = String(step);
+	}
+
+	function showStep(step: number | 'result') {
+		root.querySelectorAll('.sim-step').forEach((el) => el.classList.add('hidden'));
+		const target = root.querySelector(`[data-step="${step}"]`);
+		target?.classList.remove('hidden');
+
+		if (step === 'result') {
+			updateProgress(0);
+		} else {
+			currentStep = step;
+			updateProgress(step);
+		}
+	}
+
+	function updateIncomeQuestion() {
+		if (state.household === 'couple') {
+			incomeQuestion.textContent =
+				'Is het gezamenlijk netto belastbaar jaarinkomen hoger of lager dan €59.270?';
+		} else {
+			incomeQuestion.textContent =
+				'Is jouw netto belastbaar jaarinkomen hoger of lager dan €42.340?';
+		}
+	}
+
+	function setActiveCard(field: string, value: string) {
+		root.querySelectorAll(`.choice-card[data-field="${field}"]`).forEach((btn) => {
+			const isActive = btn.getAttribute('data-value') === value;
+			btn.setAttribute('data-active', isActive ? 'true' : 'false');
+		});
+	}
+
+	function goToStep(step: number) {
+		if (step === 4) updateIncomeQuestion();
+		showStep(step);
+	}
+
+	function validateLocation(): boolean {
+		const postcode = postcodeInput.value.trim();
+		const gemeente = gemeenteInput.value.trim();
+
+		if (!validatePostcode(postcode)) {
+			locationError.textContent = 'Voer een geldige Vlaamse postcode in (bv. 2800, 9000).';
+			locationError.classList.remove('hidden');
+			return false;
+		}
+		if (gemeente.length < 2) {
+			locationError.textContent = 'Voer uw gemeente in.';
+			locationError.classList.remove('hidden');
+			return false;
+		}
+		locationError.classList.add('hidden');
+		state.postcode = postcode;
+		state.gemeente = gemeente;
+		return true;
+	}
+
+	function showResult() {
+		const belowThreshold = state.incomeAbove === false;
+
+		if (belowThreshold) {
+			resultHeadline.textContent =
+				'Gefeliciteerd! U komt in aanmerking voor de verhoogde Mijn VerbouwPremie tot wel €4.500 voor uw warmtepomp.';
+			resultBody.textContent =
+				'Onze partner neemt contact op om de exacte berekening te maken op basis van uw situatie.';
+		} else {
+			resultHeadline.textContent =
+				'Goed nieuws! Hoewel isolatiepremies voor uw inkomen geschrapt zijn, heeft u in 2026 nog steeds recht op een premie van €1.500 voor een lucht-waterwarmtepomp.';
+			resultBody.textContent =
+				'Onze regionale partner neemt binnen 24 uur contact op voor een vrijblijvende rendementscheck.';
+		}
+		showStep('result');
+	}
+
+	async function submitLead() {
+		const payload = {
+			...state,
+			submittedAt: new Date().toISOString(),
+			source: 'warmtepomp-landing',
+		};
+
+		fetch(WEBHOOK_URL, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload),
+		}).catch(() => {});
+
+		showResult();
+	}
+
+	// Choice cards: auto-advance after selection
+	root.querySelectorAll('.choice-card').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const field = btn.getAttribute('data-field');
+			const value = btn.getAttribute('data-value');
+			if (!field || !value) return;
+
+			setActiveCard(field, value);
+
+			if (field === 'heating') {
+				state.heating = value as Heating;
+				setTimeout(() => goToStep(2), 200);
+			} else if (field === 'insulation') {
+				state.insulation = value as Insulation;
+				setTimeout(() => goToStep(3), 200);
+			} else if (field === 'household') {
+				state.household = value as Household;
+				setTimeout(() => goToStep(4), 200);
+			} else if (field === 'income') {
+				state.incomeAbove = value === 'above';
+				setTimeout(() => goToStep(5), 200);
+			}
+		});
+	});
+
+	// Back buttons
+	root.querySelectorAll('[data-action="back"]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			if (currentStep > 1) goToStep(currentStep - 1);
+		});
+	});
+
+	// Location step validation
+	function checkLocationInputs() {
+		const valid =
+			validatePostcode(postcodeInput.value.trim()) && gemeenteInput.value.trim().length >= 2;
+		nextLocationBtn.disabled = !valid;
+		if (valid) locationError.classList.add('hidden');
+	}
+
+	postcodeInput.addEventListener('input', checkLocationInputs);
+	gemeenteInput.addEventListener('input', checkLocationInputs);
+
+	nextLocationBtn.addEventListener('click', () => {
+		if (validateLocation()) goToStep(6);
+	});
+
+	// Lead form submit
+	leadForm.addEventListener('submit', (e) => {
+		e.preventDefault();
+		formError.classList.add('hidden');
+
+		const firstName = (root.querySelector('#firstName') as HTMLInputElement).value.trim();
+		const lastName = (root.querySelector('#lastName') as HTMLInputElement).value.trim();
+		const email = (root.querySelector('#email') as HTMLInputElement).value.trim();
+		const phone = (root.querySelector('#phone') as HTMLInputElement).value.trim();
+		const gdpr = (root.querySelector('#gdpr') as HTMLInputElement).checked;
+
+		if (!firstName || !lastName) {
+			formError.textContent = 'Vul uw voor- en achternaam in.';
+			formError.classList.remove('hidden');
+			return;
+		}
+		if (!validateEmail(email)) {
+			formError.textContent = 'Voer een geldig e-mailadres in.';
+			formError.classList.remove('hidden');
+			return;
+		}
+		if (!validatePhone(phone)) {
+			formError.textContent = 'Voer een geldig Belgisch telefoonnummer in.';
+			formError.classList.remove('hidden');
+			return;
+		}
+		if (!gdpr) {
+			formError.textContent = 'U moet akkoord gaan met het delen van uw gegevens.';
+			formError.classList.remove('hidden');
+			return;
+		}
+
+		state.firstName = firstName;
+		state.lastName = lastName;
+		state.email = email;
+		state.phone = phone;
+		state.gdpr = gdpr;
+
+		submitLead();
+	});
+</script>

@@ -1,0 +1,50 @@
+---
+import SectionLabel from './ui/SectionLabel.astro';
+
+const faqs = [
+	{
+		question: 'Heb ik nog recht op de Mijn VerbouwPremie?',
+		answer:
+			'Dat hangt af van uw inkomen en gezinssituatie. Sinds 1 maart 2026 gelden nieuwe inkomensgrenzen: alleenstaanden boven €42.340 en koppels boven €59.270 verliezen de verhoogde premie voor isolatie, maar behouden vaak nog recht op de vaste warmtepomp-subsidie van €1.500. Onder de grens komt u in aanmerking voor de verhoogde premie tot €4.500.',
+	},
+	{
+		question: 'Werkt een warmtepomp met mijn huidige radiatoren?',
+		answer:
+			'In veel gevallen wel, vooral bij goed geïsoleerde woningen (EPC A/B). Bij matige of slechte isolatie kan een aanpassing van het verwarmingssysteem of extra isolatie nodig zijn. Onze erkende installateur beoordeelt dit tijdens de vrijblijvende rendementscheck.',
+	},
+	{
+		question: 'Wat als mijn woning niet goed geïsoleerd is?',
+		answer:
+			'Een warmtepomp is ook bij matige isolatie mogelijk, maar de efficiëntie en het rendement zijn lager. Soms is eerst bijkomende isolatie aan te raden. In onze simulator houden we rekening met uw EPC-situatie om een realistische inschatting te geven.',
+	},
+];
+---
+
+<section class="px-6 py-24 md:px-10">
+	<div class="mx-auto max-w-3xl">
+		<SectionLabel label="FAQ" dark />
+		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">VEELGESTELDE VRAGEN 2026</h2>
+
+		<div class="space-y-4">
+			{faqs.map((faq) => (
+				<details class="group border-dashed-custom rounded-2xl bg-white">
+					<summary class="font-header flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg uppercase transition hover:text-primary [&::-webkit-details-marker]:hidden">
+						{faq.question}
+						<svg
+							class="h-5 w-5 shrink-0 text-gray-400 transition group-open:rotate-180 group-open:text-primary"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+						</svg>
+					</summary>
+					<div class="border-t border-dashed border-gray-200 px-6 pb-6 pt-2 text-sm leading-relaxed text-gray-600">
+						{faq.answer}
+					</div>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

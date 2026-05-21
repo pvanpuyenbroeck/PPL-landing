@@ -1,23 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Warmtepomp Premie Simulator 2026 | Vlaanderen',
+	description = 'Ontdek binnen 60 seconden welke premies u nog krijgt voor een warmtepomp in 2026. Gratis check op basis van de nieuwe wetgeving van 1 maart 2026.',
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="nl-BE">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="nl_BE" />
 	</head>
-	<body>
+	<body class="min-h-screen overflow-x-hidden bg-beige font-sans text-dark antialiased">
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<script>
+	document.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const target = btn.getAttribute('data-scroll-to');
+			if (!target) return;
+			document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	});
+</script>

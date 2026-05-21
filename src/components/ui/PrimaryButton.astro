@@ -1,0 +1,33 @@
+---
+interface Props {
+	variant?: 'solid' | 'dark';
+	scrollTo?: string;
+	class?: string;
+}
+
+const { variant = 'solid', scrollTo, class: className = '' } = Astro.props;
+
+const base =
+	'inline-flex min-h-[48px] items-center justify-center rounded-full px-8 py-3 text-xs font-bold uppercase tracking-wide transition active:scale-[0.98]';
+
+const variants = {
+	solid: 'bg-primary text-dark hover:bg-primary/90',
+	dark: 'bg-dark text-white hover:bg-dark/90',
+};
+---
+
+{
+	scrollTo ? (
+		<button
+			type="button"
+			data-scroll-to={scrollTo}
+			class={`${base} ${variants[variant]} ${className}`}
+		>
+			<slot />
+		</button>
+	) : (
+		<button type="button" class={`${base} ${variants[variant]} ${className}`}>
+			<slot />
+		</button>
+	)
+}

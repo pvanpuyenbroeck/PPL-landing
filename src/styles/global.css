@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+	--color-primary: #a3d16b;
+	--color-secondary: #c3e39d;
+	--color-dark: #1a1a1a;
+	--color-beige: #f2f0e8;
+	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-header: 'Oswald', ui-sans-serif, sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+.condensed-header {
+	font-family: var(--font-header);
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	line-height: 0.9;
+}
+
+.font-header {
+	font-family: var(--font-header);
+}
+
+.border-dashed-custom {
+	border-style: dashed;
+	border-width: 1px;
+	border-color: #ccc;
+}
+
+.bg-hero {
+	background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+		url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop');
+	background-size: cover;
+	background-position: center;
+}
