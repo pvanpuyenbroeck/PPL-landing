@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# gegenereerde integratie-config
+integrations/baserow/config.json
+
 # macOS-specific files
 .DS_Store
 

@@ -1,11 +1,4 @@
 ---
-const workshopDates = [
-	{ id: '2026-06-12', label: 'Donderdagavond 12 juni', spots: 1 },
-	{ id: '2026-06-19', label: 'Donderdagavond 19 juni', spots: 3 },
-	{ id: '2026-06-25', label: 'Donderdagavond 25 juni', spots: 2 },
-	{ id: '2026-07-02', label: 'Donderdagavond 2 juli', spots: 4 },
-	{ id: '2026-07-09', label: 'Donderdagavond 9 juli', spots: 0 },
-];
 ---
 
 <div
@@ -68,26 +61,8 @@ const workshopDates = [
 	<section data-step="3" class="sim-step hidden">
 		<h3 class="text-xl font-semibold text-dark" data-date-step-title>Kies een beschikbare avond</h3>
 		<p class="mt-2 text-gray-600" data-date-step-subtitle></p>
-		<div class="mt-6 grid gap-3" data-date-list>
-			{workshopDates.map((date) => (
-				<button
-					type="button"
-					class={`date-card min-h-[88px] w-full rounded-xl border-2 p-5 text-left transition active:scale-[0.98] ${
-						date.spots === 0
-							? 'cursor-not-allowed border-dark/5 bg-gray-50 opacity-60'
-							: 'choice-card border-dark/10 hover:border-primary data-[active=true]:border-primary data-[active=true]:bg-primary/20'
-					}`}
-					data-field="workshopDate"
-					data-value={date.id}
-					data-spots={date.spots}
-					data-label={date.label}
-					disabled={date.spots === 0}
-				>
-					<span class={`font-medium ${date.spots === 0 ? 'text-gray-400' : 'text-dark'}`}>{date.label}</span>
-					<span class="date-card-subtitle mt-1 block text-sm text-primary" data-spots={date.spots}></span>
-				</button>
-			))}
-		</div>
+		<p data-dates-loading class="mt-6 text-sm text-gray-500">Beschikbaarheid laden...</p>
+		<div class="mt-6 grid hidden gap-3" data-date-list></div>
 		<p data-no-dates-message class="hidden rounded-xl border border-dashed border-dark/10 bg-beige p-5 text-sm text-gray-600"></p>
 		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
 			← Vorige
@@ -187,7 +162,8 @@ const workshopDates = [
 </div>
 
 <script>
-	const WEBHOOK_URL = 'https://n8n.jouwplatform.com/webhook/bikes-brews-booking';
+	import { fetchAvailability, submitBooking, type WorkshopDate } from '../lib/booking';
+
 	const TOTAL_STEPS = 4;
 	const PRICE_PER_PERSON = 60;
 	const GROUP_SIZE = 4;
@@ -211,6 +187,8 @@ const workshopDates = [
 
 	const state: State = {};
 	let currentStep = 1;
+	let workshopDates: WorkshopDate[] = [];
+	let datesLoaded = false;
 
 	const root = document.getElementById('simulator-root')!;
 	const progressFill = root.querySelector<HTMLElement>('[data-progress-fill]')!;
@@ -222,11 +200,12 @@ const workshopDates = [
 	const leadForm = root.querySelector<HTMLFormElement>('[data-lead-form]')!;
 	const dateStepTitle = root.querySelector('[data-date-step-title]')!;
 	const dateStepSubtitle = root.querySelector('[data-date-step-subtitle]')!;
+	const datesLoading = root.querySelector('[data-dates-loading]')!;
 	const noDatesMessage = root.querySelector('[data-no-dates-message]')!;
 	const dateList = root.querySelector('[data-date-list]')!;
 	const paymentSummary = root.querySelector('[data-payment-summary]')!;
 	const groupNameField = root.querySelector('[data-group-name-field]')!;
-	const submitBtn = root.querySelector('[data-submit-btn]')!;
+	const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit-btn]')!;
 
 	function validateEmail(value: string): boolean {
 		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -259,6 +238,48 @@ const workshopDates = [
 		if (spots === 0) return false;
 		if (eventType === 'group') return spots === 4;
 		return true;
+	}
+
+	function renderDateCards() {
+		if (!dateList) return;
+		dateList.innerHTML = '';
+
+		for (const date of workshopDates) {
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = `date-card choice-card min-h-[88px] w-full rounded-xl border-2 p-5 text-left transition active:scale-[0.98] ${
+				date.full
+					? 'cursor-not-allowed border-dark/5 bg-gray-50 opacity-60'
+					: 'border-dark/10 hover:border-primary data-[active=true]:border-primary data-[active=true]:bg-primary/20'
+			}`;
+			btn.dataset.field = 'workshopDate';
+			btn.dataset.value = date.id;
+			btn.dataset.spots = String(date.spots);
+			btn.dataset.label = date.label;
+			btn.disabled = date.full;
+
+			const title = document.createElement('span');
+			title.className = `font-medium ${date.full ? 'text-gray-400' : 'text-dark'}`;
+			title.textContent = date.label;
+
+			const subtitle = document.createElement('span');
+			subtitle.className = `date-card-subtitle mt-1 block text-sm ${date.full ? 'text-gray-400' : 'text-primary'}`;
+			subtitle.textContent = date.full ? 'Volzet' : getOpenDateSubtitle(date.spots);
+
+			btn.append(title, subtitle);
+			btn.addEventListener('click', onDateSelect);
+			dateList.appendChild(btn);
+		}
+	}
+
+	async function loadDates() {
+		datesLoading?.classList.remove('hidden');
+		dateList?.classList.add('hidden');
+		workshopDates = await fetchAvailability();
+		datesLoaded = true;
+		renderDateCards();
+		datesLoading?.classList.add('hidden');
+		updateDateStep();
 	}
 
 	function updateDateStep() {
@@ -304,6 +325,8 @@ const workshopDates = [
 				card.setAttribute('data-active', 'false');
 			}
 		});
+
+		if (!datesLoaded) return;
 
 		if (visibleCount === 0) {
 			dateList?.classList.add('hidden');
@@ -353,7 +376,10 @@ const workshopDates = [
 		} else {
 			currentStep = step;
 			updateProgress(step);
-			if (step === 3) updateDateStep();
+			if (step === 3) {
+				if (!datesLoaded) void loadDates();
+				else updateDateStep();
+			}
 			if (step === 4) updateContactStep();
 		}
 	}
@@ -383,22 +409,15 @@ const workshopDates = [
 		showStep('result');
 	}
 
-	async function submitBooking() {
-		const payload = {
-			...state,
-			price: getTotalPrice(),
-			pricePerPerson: PRICE_PER_PERSON,
-			submittedAt: new Date().toISOString(),
-			source: 'bikes-brews-landing',
-		};
+	function onDateSelect(event: Event) {
+		const btn = event.currentTarget as HTMLButtonElement;
+		const value = btn.getAttribute('data-value');
+		if (!value || btn.disabled) return;
 
-		fetch(WEBHOOK_URL, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(payload),
-		}).catch(() => {});
-
-		showResult();
+		setActiveCard('workshopDate', value);
+		state.workshopDate = value;
+		state.workshopDateLabel = btn.getAttribute('data-label') ?? value;
+		setTimeout(() => goToStep(4), 200);
 	}
 
 	// Choice cards: auto-advance after selection
@@ -406,7 +425,7 @@ const workshopDates = [
 		btn.addEventListener('click', () => {
 			const field = btn.getAttribute('data-field');
 			const value = btn.getAttribute('data-value');
-			if (!field || !value) return;
+			if (!field || !value || field === 'workshopDate') return;
 
 			setActiveCard(field, value);
 
@@ -416,10 +435,6 @@ const workshopDates = [
 			} else if (field === 'bikeType') {
 				state.bikeType = value as BikeType;
 				setTimeout(() => goToStep(3), 200);
-			} else if (field === 'workshopDate') {
-				state.workshopDate = value;
-				state.workshopDateLabel = btn.getAttribute('data-label') ?? value;
-				setTimeout(() => goToStep(4), 200);
 			}
 		});
 	});
@@ -432,7 +447,7 @@ const workshopDates = [
 	});
 
 	// Lead form submit
-	leadForm.addEventListener('submit', (e) => {
+	leadForm.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		formError.classList.add('hidden');
 
@@ -473,9 +488,27 @@ const workshopDates = [
 			state.groupName = groupName;
 		}
 
-		submitBooking();
+		submitBtn.disabled = true;
+		const result = await submitBooking({
+			...state,
+			eventType: state.eventType!,
+			bikeType: state.bikeType!,
+			workshopDate: state.workshopDate!,
+			price: getTotalPrice(),
+			pricePerPerson: PRICE_PER_PERSON,
+			submittedAt: new Date().toISOString(),
+			source: 'bikes-brews-landing',
+		});
+		submitBtn.disabled = false;
+
+		if (!result.ok) {
+			formError.textContent = result.error ?? 'Boeking mislukt.';
+			formError.classList.remove('hidden');
+			return;
+		}
+
+		showResult();
 	});
 
-	// Initialise date subtitles on load
-	updateDateStep();
+	void loadDates();
 </script>

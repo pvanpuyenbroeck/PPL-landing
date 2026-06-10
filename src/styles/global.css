@@ -33,7 +33,7 @@ html {
 .bg-hero {
 	background-color: #1a1a1a;
 	background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)),
-		url('/images/garage-workshop-hero.jpg');
+		url('https://VanPlan.b-cdn.net/DTSwiss_ARC_1100_Dicut_50_SPO_Action_Race_Credit_Ridley_Bikes_016_0117_1920px.jpg');
 	background-size: cover;
 	background-position: center;
 }

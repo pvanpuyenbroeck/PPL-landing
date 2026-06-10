@@ -1,0 +1,9 @@
+{
+  "databaseId": 0,
+  "datesTableId": 0,
+  "bookingsTableId": 0,
+  "n8n": {
+    "availabilityWorkflowId": "zK9vd9beYsD4jEiX",
+    "bookingWorkflowId": "RADgjosi4Fyh1Bnf"
+  }
+}

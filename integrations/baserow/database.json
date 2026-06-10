@@ -1,0 +1,143 @@
+{
+  "name": "Bikes & Brews",
+  "description": "Workshop-boekingen voor Polaris Bike Lab. Gebruik met Baserow REST API (JWT) of importeer handmatig in de UI.",
+  "workspace_id": 108,
+  "api_base_url": "https://baserow.polariswebstudio.com",
+  "database": {
+    "method": "POST",
+    "path": "/api/applications/",
+    "body": {
+      "name": "Bikes & Brews",
+      "type": "database",
+      "workspace_id": 108
+    }
+  },
+  "tables": [
+    {
+      "name": "workshop_datums",
+      "description": "Beschikbare donderdagavonden. De site leest deze tabel via n8n.",
+      "create": {
+        "method": "POST",
+        "path": "/api/database/tables/database/{database_id}/",
+        "body": { "name": "workshop_datums" }
+      },
+      "fields": [
+        { "name": "datum_id", "type": "text", "description": "Unieke sleutel, bv. 2026-07-02" },
+        { "name": "label", "type": "text", "description": "Weergavetekst op de site" },
+        { "name": "max_plaatsen", "type": "number", "number_decimal_places": 0 },
+        { "name": "geboekt", "type": "number", "number_decimal_places": 0 },
+        { "name": "actief", "type": "boolean", "description": "false = verbergen op de site" }
+      ],
+      "field_create": {
+        "method": "POST",
+        "path": "/api/database/fields/table/{table_id}/"
+      },
+      "rows": [
+        {
+          "datum_id": "2026-06-12",
+          "label": "Donderdagavond 12 juni",
+          "max_plaatsen": 4,
+          "geboekt": 3,
+          "actief": true
+        },
+        {
+          "datum_id": "2026-06-19",
+          "label": "Donderdagavond 19 juni",
+          "max_plaatsen": 4,
+          "geboekt": 1,
+          "actief": true
+        },
+        {
+          "datum_id": "2026-06-25",
+          "label": "Donderdagavond 25 juni",
+          "max_plaatsen": 4,
+          "geboekt": 2,
+          "actief": true
+        },
+        {
+          "datum_id": "2026-07-02",
+          "label": "Donderdagavond 2 juli",
+          "max_plaatsen": 4,
+          "geboekt": 0,
+          "actief": true
+        },
+        {
+          "datum_id": "2026-07-09",
+          "label": "Donderdagavond 9 juli",
+          "max_plaatsen": 4,
+          "geboekt": 4,
+          "actief": true
+        }
+      ],
+      "row_create": {
+        "method": "POST",
+        "path": "/api/database/rows/table/{table_id}/?user_field_names=true",
+        "auth": "Token (database token)"
+      }
+    },
+    {
+      "name": "boekingen",
+      "description": "Alle reserveringen van de landing page.",
+      "create": {
+        "method": "POST",
+        "path": "/api/database/tables/database/{database_id}/",
+        "body": { "name": "boekingen" }
+      },
+      "fields": [
+        { "name": "voornaam", "type": "text" },
+        { "name": "achternaam", "type": "text" },
+        { "name": "email", "type": "text" },
+        { "name": "telefoon", "type": "text" },
+        { "name": "type_evenement", "type": "text", "description": "open of group" },
+        { "name": "fiets_type", "type": "text", "description": "race, gravel of mtb" },
+        { "name": "workshop_datum", "type": "text", "description": "datum_id uit workshop_datums" },
+        { "name": "workshop_label", "type": "text" },
+        { "name": "groepsnaam", "type": "text" },
+        { "name": "deelnemers", "type": "number", "number_decimal_places": 0 },
+        { "name": "bedrag", "type": "number", "number_decimal_places": 0 },
+        {
+          "name": "status",
+          "type": "single_select",
+          "select_options": [
+            { "value": "nieuw", "color": "blue" },
+            { "value": "betaald", "color": "green" },
+            { "value": "bevestigd", "color": "dark-green" },
+            { "value": "geannuleerd", "color": "red" }
+          ]
+        }
+      ],
+      "field_create": {
+        "method": "POST",
+        "path": "/api/database/fields/table/{table_id}/"
+      },
+      "row_create": {
+        "method": "POST",
+        "path": "/api/database/rows/table/{table_id}/?user_field_names=true",
+        "auth": "Token (database token)"
+      }
+    }
+  ],
+  "auth": {
+    "schema_changes": {
+      "type": "JWT",
+      "header": "Authorization: JWT <token>",
+      "obtain": {
+        "method": "POST",
+        "path": "/api/user/token-auth/",
+        "body": { "username": "<email>", "password": "<password>" }
+      }
+    },
+    "row_operations": {
+      "type": "database_token",
+      "header": "Authorization: Token <database_token>",
+      "where": "Workspace → Settings → Database tokens"
+    }
+  },
+  "setup_order": [
+    "1. POST /api/applications/ → database_id (JWT)",
+    "2. Per tabel: POST /api/database/tables/database/{database_id}/ → table_id (JWT)",
+    "3. Per veld: POST /api/database/fields/table/{table_id}/ met field object (JWT)",
+    "4. Seed rijen: POST /api/database/rows/table/{table_id}/?user_field_names=true (database token)",
+    "5. Vul table IDs in integrations/baserow/config.json en run pnpm setup:bookings (of patch n8n handmatig)"
+  ]
+}

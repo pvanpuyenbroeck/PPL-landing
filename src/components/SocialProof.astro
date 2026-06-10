@@ -18,11 +18,13 @@ const reviews = [
 ---
 
 <section class="px-6 py-24 md:px-10">
-	<div class="mx-auto max-w-7xl">
-		<SectionLabel label="Ervaringen" dark />
-		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">WAT ANDERE GEPASSIONEERDE FIETSERS ZEGGEN</h2>
+	<div class="mx-auto max-w-7xl" data-reveal-group>
+		<div>
+			<SectionLabel label="Ervaringen" dark />
+			<h2 class="condensed-header mb-12 text-4xl md:text-5xl">WAT ANDERE GEPASSIONEERDE FIETSERS ZEGGEN</h2>
+		</div>
 
-		<div class="-mx-6 flex gap-6 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+		<div class="-mx-6 flex gap-6 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0" data-reveal-group-nested>
 			{reviews.map((review) => (
 				<article class="border-dashed-custom min-w-[300px] shrink-0 rounded-3xl bg-white p-8 md:min-w-0">
 					<svg class="mb-6 h-8 w-8 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

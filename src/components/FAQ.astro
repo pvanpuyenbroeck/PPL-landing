@@ -31,11 +31,13 @@ const faqs = [
 ---
 
 <section class="px-6 py-24 md:px-10">
-	<div class="mx-auto max-w-3xl">
-		<SectionLabel label="FAQ" dark />
-		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">VEELGESTELDE VRAGEN</h2>
+	<div class="mx-auto max-w-3xl" data-reveal-group>
+		<div>
+			<SectionLabel label="FAQ" dark />
+			<h2 class="condensed-header mb-12 text-4xl md:text-5xl">VEELGESTELDE VRAGEN</h2>
+		</div>
 
-		<div class="space-y-4">
+		<div class="space-y-4" data-reveal-group-nested>
 			{faqs.map((faq) => (
 				<details class="group border-dashed-custom rounded-2xl bg-white">
 					<summary class="font-header flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg uppercase transition hover:text-primary [&::-webkit-details-marker]:hidden">
