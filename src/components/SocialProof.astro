@@ -3,19 +3,16 @@ import SectionLabel from './ui/SectionLabel.astro';
 
 const reviews = [
 	{
-		name: 'Marc V.',
-		location: 'Aalst',
-		text: 'Binnen een week wist ik exact welke premie ik kreeg. De installateur uit de regio was zeer professioneel en alles verliep vlot.',
+		name: 'Marc V., Deinze (Gravelbiker)',
+		text: 'Ik dacht dat ik mijn versnellingen kon afstellen, maar na anderhalf uur bij Pieter schakelt mijn Canyon alsof hij net uit de fabriek komt. Leuk om het samen met drie andere fietsers te doen, en die pint achteraf smaakte des te beter.',
 	},
 	{
-		name: 'Sofie D.',
-		location: 'Turnhout',
-		text: 'We waren bang dat we geen subsidie meer zouden krijgen door ons inkomen. Toch €1.500 premie én flinke besparing op onze factuur.',
+		name: 'Sofie D., Sint-Martens-Latem (Wielrenster)',
+		text: 'Dankzij de kleine groep kreeg ik superveel persoonlijke begeleiding. Tubeless banden leggen was altijd een gevecht, nu doe ik het in 5 minuten op de oprit. Echt een aanrader.',
 	},
 	{
-		name: 'Jan & Hilde M.',
-		location: 'Mechelen',
-		text: 'De 60-seconden check gaf ons direct duidelijkheid. Installatie door een erkend Rescert-installateur — alles onder één dak geregeld.',
+		name: 'Jan & Hilde M., Gent',
+		text: 'We hebben met ons rijclubke de hele avond geboekt. Perfect om samen te sleutelen zonder druk van buitenaf. Iedereen reed daarna met een fiets die opnieuw kraakneuw aanvoelde.',
 	},
 ];
 ---
@@ -23,7 +20,7 @@ const reviews = [
 <section class="px-6 py-24 md:px-10">
 	<div class="mx-auto max-w-7xl">
 		<SectionLabel label="Ervaringen" dark />
-		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">WAT ANDERE VLAMINGEN ZEGGEN</h2>
+		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">WAT ANDERE GEPASSIONEERDE FIETSERS ZEGGEN</h2>
 
 		<div class="-mx-6 flex gap-6 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
 			{reviews.map((review) => (
@@ -41,14 +38,13 @@ const reviews = [
 					<blockquote class="text-sm leading-relaxed text-gray-600">"{review.text}"</blockquote>
 					<footer class="mt-6 border-t border-dashed border-gray-200 pt-4">
 						<p class="text-sm font-bold text-dark">{review.name}</p>
-						<p class="text-[10px] uppercase tracking-widest text-gray-400">{review.location}</p>
 					</footer>
 				</article>
 			))}
 		</div>
 
 		<p class="mt-10 text-center text-[10px] font-bold uppercase tracking-widest text-gray-500">
-			Installatie via een <span class="text-dark">erkend Rescert-installateur uit uw regio</span>
+			Solo, met onbekenden of met je vriendengroep, altijd in een <span class="text-dark">authentieke garageworkshop</span>
 		</p>
 	</div>
 </section>

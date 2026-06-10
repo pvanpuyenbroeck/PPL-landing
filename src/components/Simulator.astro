@@ -1,4 +1,11 @@
 ---
+const workshopDates = [
+	{ id: '2026-06-12', label: 'Donderdagavond 12 juni', spots: 1 },
+	{ id: '2026-06-19', label: 'Donderdagavond 19 juni', spots: 3 },
+	{ id: '2026-06-25', label: 'Donderdagavond 25 juni', spots: 2 },
+	{ id: '2026-07-02', label: 'Donderdagavond 2 juli', spots: 4 },
+	{ id: '2026-07-09', label: 'Donderdagavond 9 juli', spots: 0 },
+];
 ---
 
 <div
@@ -9,51 +16,47 @@
 	<!-- Progress bar -->
 	<div class="mb-8">
 		<div class="mb-2 flex justify-between text-sm text-gray-500">
-			<span data-progress-label>Stap 1 van 6</span>
-			<span data-progress-percent>17%</span>
+			<span data-progress-label>Stap 1 van 4</span>
+			<span data-progress-percent>25%</span>
 		</div>
 		<div class="h-2 overflow-hidden rounded-full bg-beige">
 			<div
 				data-progress-fill
 				class="h-full rounded-full bg-primary transition-all duration-300 ease-out"
-				style="width: 17%"
+				style="width: 25%"
 			></div>
 		</div>
 	</div>
 
-	<!-- Step 1: Heating source -->
+	<!-- Step 1: Event type -->
 	<section data-step="1" class="sim-step">
-		<h3 class="text-xl font-semibold text-dark">Wat is uw huidige verwarmingsbron?</h3>
-		<p class="mt-2 text-gray-600">Kies de optie die het best past bij uw situatie.</p>
+		<h3 class="text-xl font-semibold text-dark">Hoe wil je deelnemen?</h3>
+		<p class="mt-2 text-gray-600">Kies of je aansluit bij een open avond of een hele datum reserveert voor je vriendengroep.</p>
 		<div class="mt-6 grid gap-3">
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="gas">
-				<span class="font-medium">Gas</span>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="eventType" data-value="open">
+				<span class="font-medium">Open avond</span>
+				<span class="mt-1 block text-sm text-gray-500">Schuif aan bij andere fietsers op een gedeelde avond (€60 p.p.)</span>
 			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="oil">
-				<span class="font-medium">Stookolie</span>
-			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="heating" data-value="electric">
-				<span class="font-medium">Pure Elektriciteit / Accumulatoren</span>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="eventType" data-value="group">
+				<span class="font-medium">Vriendengroep</span>
+				<span class="mt-1 block text-sm text-gray-500">Reserveer een nog lege avond voor max. 4 personen (€240 totaal)</span>
 			</button>
 		</div>
 	</section>
 
-	<!-- Step 2: Insulation -->
+	<!-- Step 2: Bike type -->
 	<section data-step="2" class="sim-step hidden">
-		<h3 class="text-xl font-semibold text-dark">Hoe goed is uw woning geïsoleerd?</h3>
-		<p class="mt-2 text-gray-600">Gebaseerd op uw EPC-label of inschatting.</p>
+		<h3 class="text-xl font-semibold text-dark">Voor welk type fiets wil je de masterclass volgen?</h3>
+		<p class="mt-2 text-gray-600">Kies het type fiets dat je meebrengt naar de workshop.</p>
 		<div class="mt-6 grid gap-3">
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="good">
-				<span class="font-medium">Goed geïsoleerd</span>
-				<span class="mt-1 block text-sm text-gray-500">EPC A/B</span>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="bikeType" data-value="race">
+				<span class="font-medium">Koersfiets / Race</span>
 			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="medium">
-				<span class="font-medium">Matig geïsoleerd</span>
-				<span class="mt-1 block text-sm text-gray-500">EPC C/D</span>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="bikeType" data-value="gravel">
+				<span class="font-medium">Gravelbike</span>
 			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="insulation" data-value="poor">
-				<span class="font-medium">Slecht / Niet geïsoleerd</span>
-				<span class="mt-1 block text-sm text-gray-500">EPC E/F</span>
+			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="bikeType" data-value="mtb">
+				<span class="font-medium">Mountainbike (MTB)</span>
 			</button>
 		</div>
 		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
@@ -61,91 +64,51 @@
 		</button>
 	</section>
 
-	<!-- Step 3: Household -->
+	<!-- Step 3: Date selection -->
 	<section data-step="3" class="sim-step hidden">
-		<h3 class="text-xl font-semibold text-dark">Wat is uw gezinssituatie?</h3>
-		<p class="mt-2 text-gray-600">Dit bepaalt de inkomensgrens voor uw premie.</p>
-		<div class="mt-6 grid gap-3">
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="household" data-value="single">
-				<span class="font-medium">Alleenstaande</span>
-			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="household" data-value="couple">
-				<span class="font-medium">Koppel / Samenwonend</span>
-			</button>
+		<h3 class="text-xl font-semibold text-dark" data-date-step-title>Kies een beschikbare avond</h3>
+		<p class="mt-2 text-gray-600" data-date-step-subtitle></p>
+		<div class="mt-6 grid gap-3" data-date-list>
+			{workshopDates.map((date) => (
+				<button
+					type="button"
+					class={`date-card min-h-[88px] w-full rounded-xl border-2 p-5 text-left transition active:scale-[0.98] ${
+						date.spots === 0
+							? 'cursor-not-allowed border-dark/5 bg-gray-50 opacity-60'
+							: 'choice-card border-dark/10 hover:border-primary data-[active=true]:border-primary data-[active=true]:bg-primary/20'
+					}`}
+					data-field="workshopDate"
+					data-value={date.id}
+					data-spots={date.spots}
+					data-label={date.label}
+					disabled={date.spots === 0}
+				>
+					<span class={`font-medium ${date.spots === 0 ? 'text-gray-400' : 'text-dark'}`}>{date.label}</span>
+					<span class="date-card-subtitle mt-1 block text-sm text-primary" data-spots={date.spots}></span>
+				</button>
+			))}
 		</div>
+		<p data-no-dates-message class="hidden rounded-xl border border-dashed border-dark/10 bg-beige p-5 text-sm text-gray-600"></p>
 		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
 			← Vorige
 		</button>
 	</section>
 
-	<!-- Step 4: Income check (dynamic) -->
+	<!-- Step 4: Contact & payment -->
 	<section data-step="4" class="sim-step hidden">
-		<h3 class="text-xl font-semibold text-dark">Inkomenscheck 2026</h3>
-		<p class="mt-2 text-gray-600" data-income-question>
-			Is uw netto belastbaar jaarinkomen hoger of lager dan €42.340?
-		</p>
-		<div class="mt-6 grid gap-3">
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="income" data-value="below">
-				<span class="font-medium">Lager dan de grens</span>
-			</button>
-			<button type="button" class="choice-card min-h-[88px] w-full rounded-xl border-2 border-dark/10 p-5 text-left transition hover:border-primary active:scale-[0.98] data-[active=true]:border-primary data-[active=true]:bg-primary/20" data-field="income" data-value="above">
-				<span class="font-medium">Hoger dan de grens</span>
-			</button>
-		</div>
-		<button type="button" data-action="back" class="mt-6 text-sm font-medium text-gray-600 hover:text-primary">
-			← Vorige
-		</button>
-	</section>
-
-	<!-- Step 5: Location -->
-	<section data-step="5" class="sim-step hidden">
-		<h3 class="text-xl font-semibold text-dark">Waar moet de warmtepomp geplaatst worden?</h3>
-		<p class="mt-2 text-gray-600">Alleen voor woningen in Vlaanderen.</p>
-		<div class="mt-6 space-y-4">
-			<div>
-				<label for="postcode" class="block text-sm font-medium text-dark">Postcode</label>
-				<input
-					type="text"
-					id="postcode"
-					name="postcode"
-					inputmode="numeric"
-					maxlength="4"
-					placeholder="bv. 2800"
-					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-				/>
-			</div>
-			<div>
-				<label for="gemeente" class="block text-sm font-medium text-dark">Gemeente</label>
-				<input
-					type="text"
-					id="gemeente"
-					name="gemeente"
-					placeholder="bv. Mechelen"
-					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-				/>
-			</div>
-			<p data-location-error class="hidden text-sm text-red-600"></p>
-		</div>
-		<div class="mt-6 flex gap-4">
-			<button type="button" data-action="back" class="text-sm font-medium text-gray-600 hover:text-primary">
-				← Vorige
-			</button>
-			<button
-				type="button"
-				data-action="next-location"
-				class="flex-1 rounded-full bg-primary px-6 py-4 text-xs font-bold uppercase tracking-wide text-dark transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-				disabled
-			>
-				Volgende
-			</button>
-		</div>
-	</section>
-
-	<!-- Step 6: Lead capture -->
-	<section data-step="6" class="sim-step hidden">
-		<h3 class="text-xl font-semibold text-dark">Berekening afronden</h3>
-		<p class="mt-2 text-gray-600">Vul uw gegevens in om uw persoonlijke premieschatting te ontvangen.</p>
+		<h3 class="text-xl font-semibold text-dark">Contact & betaling</h3>
+		<p class="mt-2 text-gray-600" data-payment-summary>Vul je gegevens in om je herstelstand te bevestigen.</p>
 		<form data-lead-form class="mt-6 space-y-4">
+			<div data-group-name-field class="hidden">
+				<label for="groupName" class="block text-sm font-medium text-dark">Naam van je vriendengroep (optioneel)</label>
+				<input
+					type="text"
+					id="groupName"
+					name="groupName"
+					placeholder="bv. Rijclub Deinze"
+					class="mt-1 h-14 w-full rounded-xl border-2 border-dark/10 px-4 text-lg focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+				/>
+			</div>
 			<div class="grid gap-4 sm:grid-cols-2">
 				<div>
 					<label for="firstName" class="block text-sm font-medium text-dark">Voornaam</label>
@@ -192,7 +155,7 @@
 			<label class="flex cursor-pointer items-start gap-3 rounded-xl border border-dark/10 bg-beige p-4">
 				<input type="checkbox" id="gdpr" name="gdpr" required class="mt-1 h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary" />
 				<span class="text-sm text-gray-600">
-					Ik ga akkoord dat mijn simulatie wordt gedeeld met een erkend installateur uit mijn regio voor een vrijblijvende rendementscheck.
+					Ik ga akkoord met de verwerking van mijn gegevens voor de boeking van de Bikes & Brews workshop en ontvang een bevestiging per e-mail met betalingsinstructies.
 				</span>
 			</label>
 			<p data-form-error class="hidden text-sm text-red-600"></p>
@@ -202,9 +165,10 @@
 				</button>
 				<button
 					type="submit"
+					data-submit-btn
 					class="flex-1 rounded-full bg-primary px-6 py-4 text-xs font-bold uppercase tracking-wide text-dark transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
 				>
-					Verzenden
+					Bevestig boeking
 				</button>
 			</div>
 		</form>
@@ -223,20 +187,21 @@
 </div>
 
 <script>
-	const WEBHOOK_URL = 'https://n8n.jouwplatform.com/webhook/warmtepomp-lead';
-	const TOTAL_STEPS = 6;
+	const WEBHOOK_URL = 'https://n8n.jouwplatform.com/webhook/bikes-brews-booking';
+	const TOTAL_STEPS = 4;
+	const PRICE_PER_PERSON = 60;
+	const GROUP_SIZE = 4;
 
-	type Heating = 'gas' | 'oil' | 'electric';
-	type Insulation = 'good' | 'medium' | 'poor';
-	type Household = 'single' | 'couple';
+	type EventType = 'open' | 'group';
+	type BikeType = 'race' | 'gravel' | 'mtb';
 
 	interface State {
-		heating?: Heating;
-		insulation?: Insulation;
-		household?: Household;
-		incomeAbove?: boolean;
-		postcode?: string;
-		gemeente?: string;
+		eventType?: EventType;
+		bikeType?: BikeType;
+		workshopDate?: string;
+		workshopDateLabel?: string;
+		groupName?: string;
+		participants?: number;
 		firstName?: string;
 		lastName?: string;
 		email?: string;
@@ -251,30 +216,17 @@
 	const progressFill = root.querySelector<HTMLElement>('[data-progress-fill]')!;
 	const progressLabel = root.querySelector('[data-progress-label]')!;
 	const progressPercent = root.querySelector('[data-progress-percent]')!;
-	const incomeQuestion = root.querySelector('[data-income-question]')!;
-	const locationError = root.querySelector('[data-location-error]')!;
 	const formError = root.querySelector('[data-form-error]')!;
 	const resultHeadline = root.querySelector('[data-result-headline]')!;
 	const resultBody = root.querySelector('[data-result-body]')!;
-
-	const postcodeInput = root.querySelector<HTMLInputElement>('#postcode')!;
-	const gemeenteInput = root.querySelector<HTMLInputElement>('#gemeente')!;
-	const nextLocationBtn = root.querySelector<HTMLButtonElement>('[data-action="next-location"]')!;
 	const leadForm = root.querySelector<HTMLFormElement>('[data-lead-form]')!;
-
-	function isFlandersPostcode(postcode: string): boolean {
-		const num = parseInt(postcode, 10);
-		if (isNaN(num)) return false;
-		// Brussels 1000-1299 excluded; Flanders ranges
-		if (num >= 1000 && num <= 1299) return false;
-		if (num >= 1500 && num <= 3999) return true;
-		if (num >= 8000 && num <= 9999) return true;
-		return false;
-	}
-
-	function validatePostcode(value: string): boolean {
-		return /^[1-9]\d{3}$/.test(value) && isFlandersPostcode(value);
-	}
+	const dateStepTitle = root.querySelector('[data-date-step-title]')!;
+	const dateStepSubtitle = root.querySelector('[data-date-step-subtitle]')!;
+	const noDatesMessage = root.querySelector('[data-no-dates-message]')!;
+	const dateList = root.querySelector('[data-date-list]')!;
+	const paymentSummary = root.querySelector('[data-payment-summary]')!;
+	const groupNameField = root.querySelector('[data-group-name-field]')!;
+	const submitBtn = root.querySelector('[data-submit-btn]')!;
 
 	function validateEmail(value: string): boolean {
 		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -283,6 +235,104 @@
 	function validatePhone(value: string): boolean {
 		const cleaned = value.replace(/\s/g, '');
 		return /^(\+32|0)4?\d{8}$/.test(cleaned) || /^0\d{8,9}$/.test(cleaned);
+	}
+
+	function getTotalPrice(): number {
+		return state.eventType === 'group' ? PRICE_PER_PERSON * GROUP_SIZE : PRICE_PER_PERSON;
+	}
+
+	function getOpenDateSubtitle(spots: number): string {
+		if (spots === 4) {
+			return 'Nog 4 plekken · Open avond: schuif aan bij andere fietsers';
+		}
+		if (spots === 1) {
+			return 'Nog 1 plek · Open avond: andere fietsers al ingeschreven';
+		}
+		return `Nog ${spots} plekken · Open avond: andere fietsers al ingeschreven`;
+	}
+
+	function getGroupDateSubtitle(): string {
+		return 'Hele avond vrij · Reserveer alle 4 plekken voor je vriendengroep';
+	}
+
+	function isDateVisibleForEventType(spots: number, eventType: EventType): boolean {
+		if (spots === 0) return false;
+		if (eventType === 'group') return spots === 4;
+		return true;
+	}
+
+	function updateDateStep() {
+		const eventType = state.eventType ?? 'open';
+		let visibleCount = 0;
+
+		if (eventType === 'open') {
+			dateStepTitle.textContent = 'Kies een open avond (max. 4 deelnemers)';
+			dateStepSubtitle.textContent =
+				'Je schuift aan bij andere fietsers die dezelfde avond geboekt hebben.';
+		} else {
+			dateStepTitle.textContent = 'Kies een lege avond voor je vriendengroep';
+			dateStepSubtitle.textContent =
+				'Alleen data waar nog niemand ingeschreven is, kun je in één keer voor 4 personen reserveren.';
+		}
+
+		root.querySelectorAll('.date-card').forEach((card) => {
+			const spots = parseInt(card.getAttribute('data-spots') ?? '0', 10);
+			const subtitleEl = card.querySelector('.date-card-subtitle');
+			const visible = isDateVisibleForEventType(spots, eventType);
+
+			if (subtitleEl) {
+				if (spots === 0) {
+					subtitleEl.textContent = 'Volzet';
+					subtitleEl.classList.remove('text-primary');
+					subtitleEl.classList.add('text-gray-400');
+				} else if (eventType === 'group') {
+					subtitleEl.textContent = getGroupDateSubtitle();
+					subtitleEl.classList.add('text-primary');
+					subtitleEl.classList.remove('text-gray-400');
+				} else {
+					subtitleEl.textContent = getOpenDateSubtitle(spots);
+					subtitleEl.classList.add('text-primary');
+					subtitleEl.classList.remove('text-gray-400');
+				}
+			}
+
+			if (visible) {
+				card.classList.remove('hidden');
+				visibleCount++;
+			} else {
+				card.classList.add('hidden');
+				card.setAttribute('data-active', 'false');
+			}
+		});
+
+		if (visibleCount === 0) {
+			dateList?.classList.add('hidden');
+			noDatesMessage.classList.remove('hidden');
+			noDatesMessage.textContent =
+				eventType === 'group'
+					? 'Er zijn momenteel geen lege avonden beschikbaar voor een vriendengroep. Kies een open avond of neem contact op voor een privé-datum.'
+					: 'Er zijn momenteel geen open avonden met vrije plaatsen. Neem contact op of probeer later opnieuw.';
+		} else {
+			dateList?.classList.remove('hidden');
+			noDatesMessage.classList.add('hidden');
+		}
+	}
+
+	function updateContactStep() {
+		const isGroup = state.eventType === 'group';
+		const total = getTotalPrice();
+
+		groupNameField?.classList.toggle('hidden', !isGroup);
+
+		if (isGroup) {
+			paymentSummary.textContent = `Vul de gegevens in van de contactpersoon. Je reserveert 4 plekken voor je vriendengroep. Totaalbedrag: €${total}.`;
+			submitBtn.textContent = `Bevestig vriendengroep (€${total})`;
+			state.participants = GROUP_SIZE;
+		} else {
+			paymentSummary.textContent = `Vul je gegevens in om je herstelstand te bevestigen. Totaalbedrag: €${total} per deelnemer.`;
+			submitBtn.textContent = `Bevestig boeking (€${total})`;
+			state.participants = 1;
+		}
 	}
 
 	function updateProgress(step: number) {
@@ -303,73 +353,43 @@
 		} else {
 			currentStep = step;
 			updateProgress(step);
-		}
-	}
-
-	function updateIncomeQuestion() {
-		if (state.household === 'couple') {
-			incomeQuestion.textContent =
-				'Is het gezamenlijk netto belastbaar jaarinkomen hoger of lager dan €59.270?';
-		} else {
-			incomeQuestion.textContent =
-				'Is jouw netto belastbaar jaarinkomen hoger of lager dan €42.340?';
+			if (step === 3) updateDateStep();
+			if (step === 4) updateContactStep();
 		}
 	}
 
 	function setActiveCard(field: string, value: string) {
-		root.querySelectorAll(`.choice-card[data-field="${field}"]`).forEach((btn) => {
+		root.querySelectorAll(`[data-field="${field}"]`).forEach((btn) => {
 			const isActive = btn.getAttribute('data-value') === value;
 			btn.setAttribute('data-active', isActive ? 'true' : 'false');
 		});
 	}
 
 	function goToStep(step: number) {
-		if (step === 4) updateIncomeQuestion();
 		showStep(step);
 	}
 
-	function validateLocation(): boolean {
-		const postcode = postcodeInput.value.trim();
-		const gemeente = gemeenteInput.value.trim();
-
-		if (!validatePostcode(postcode)) {
-			locationError.textContent = 'Voer een geldige Vlaamse postcode in (bv. 2800, 9000).';
-			locationError.classList.remove('hidden');
-			return false;
-		}
-		if (gemeente.length < 2) {
-			locationError.textContent = 'Voer uw gemeente in.';
-			locationError.classList.remove('hidden');
-			return false;
-		}
-		locationError.classList.add('hidden');
-		state.postcode = postcode;
-		state.gemeente = gemeente;
-		return true;
-	}
-
 	function showResult() {
-		const belowThreshold = state.incomeAbove === false;
+		const dateLabel = state.workshopDateLabel ?? 'de gekozen avond';
+		const total = getTotalPrice();
 
-		if (belowThreshold) {
-			resultHeadline.textContent =
-				'Gefeliciteerd! U komt in aanmerking voor de verhoogde Mijn VerbouwPremie tot wel €4.500 voor uw warmtepomp.';
-			resultBody.textContent =
-				'Onze partner neemt contact op om de exacte berekening te maken op basis van uw situatie.';
+		if (state.eventType === 'group') {
+			resultHeadline.textContent = `Je vriendengroep is gereserveerd voor ${dateLabel}!`;
+			resultBody.textContent = `Je hebt alle 4 plekken geboekt. Je ontvangt binnen enkele minuten een bevestiging per e-mail met betalingsinstructies (€${total}). Deel de details gerust met je maatjes. Tijd om de fietsen klaar te zetten!`;
 		} else {
-			resultHeadline.textContent =
-				'Goed nieuws! Hoewel isolatiepremies voor uw inkomen geschrapt zijn, heeft u in 2026 nog steeds recht op een premie van €1.500 voor een lucht-waterwarmtepomp.';
-			resultBody.textContent =
-				'Onze regionale partner neemt binnen 24 uur contact op voor een vrijblijvende rendementscheck.';
+			resultHeadline.textContent = `Je herstelstand is gereserveerd voor ${dateLabel}!`;
+			resultBody.textContent = `Je ontvangt binnen enkele minuten een bevestiging per e-mail met betalingsinstructies (€${total}). Tot dan in de garage. Tijd om je fiets klaar te zetten!`;
 		}
 		showStep('result');
 	}
 
-	async function submitLead() {
+	async function submitBooking() {
 		const payload = {
 			...state,
+			price: getTotalPrice(),
+			pricePerPerson: PRICE_PER_PERSON,
 			submittedAt: new Date().toISOString(),
-			source: 'warmtepomp-landing',
+			source: 'bikes-brews-landing',
 		};
 
 		fetch(WEBHOOK_URL, {
@@ -390,18 +410,16 @@
 
 			setActiveCard(field, value);
 
-			if (field === 'heating') {
-				state.heating = value as Heating;
+			if (field === 'eventType') {
+				state.eventType = value as EventType;
 				setTimeout(() => goToStep(2), 200);
-			} else if (field === 'insulation') {
-				state.insulation = value as Insulation;
+			} else if (field === 'bikeType') {
+				state.bikeType = value as BikeType;
 				setTimeout(() => goToStep(3), 200);
-			} else if (field === 'household') {
-				state.household = value as Household;
+			} else if (field === 'workshopDate') {
+				state.workshopDate = value;
+				state.workshopDateLabel = btn.getAttribute('data-label') ?? value;
 				setTimeout(() => goToStep(4), 200);
-			} else if (field === 'income') {
-				state.incomeAbove = value === 'above';
-				setTimeout(() => goToStep(5), 200);
 			}
 		});
 	});
@@ -411,21 +429,6 @@
 		btn.addEventListener('click', () => {
 			if (currentStep > 1) goToStep(currentStep - 1);
 		});
-	});
-
-	// Location step validation
-	function checkLocationInputs() {
-		const valid =
-			validatePostcode(postcodeInput.value.trim()) && gemeenteInput.value.trim().length >= 2;
-		nextLocationBtn.disabled = !valid;
-		if (valid) locationError.classList.add('hidden');
-	}
-
-	postcodeInput.addEventListener('input', checkLocationInputs);
-	gemeenteInput.addEventListener('input', checkLocationInputs);
-
-	nextLocationBtn.addEventListener('click', () => {
-		if (validateLocation()) goToStep(6);
 	});
 
 	// Lead form submit
@@ -438,9 +441,10 @@
 		const email = (root.querySelector('#email') as HTMLInputElement).value.trim();
 		const phone = (root.querySelector('#phone') as HTMLInputElement).value.trim();
 		const gdpr = (root.querySelector('#gdpr') as HTMLInputElement).checked;
+		const groupName = (root.querySelector('#groupName') as HTMLInputElement).value.trim();
 
 		if (!firstName || !lastName) {
-			formError.textContent = 'Vul uw voor- en achternaam in.';
+			formError.textContent = 'Vul je voor- en achternaam in.';
 			formError.classList.remove('hidden');
 			return;
 		}
@@ -455,7 +459,7 @@
 			return;
 		}
 		if (!gdpr) {
-			formError.textContent = 'U moet akkoord gaan met het delen van uw gegevens.';
+			formError.textContent = 'Je moet akkoord gaan met de verwerking van je gegevens.';
 			formError.classList.remove('hidden');
 			return;
 		}
@@ -465,7 +469,13 @@
 		state.email = email;
 		state.phone = phone;
 		state.gdpr = gdpr;
+		if (state.eventType === 'group' && groupName) {
+			state.groupName = groupName;
+		}
 
-		submitLead();
+		submitBooking();
 	});
+
+	// Initialise date subtitles on load
+	updateDateStep();
 </script>

@@ -3,19 +3,29 @@ import SectionLabel from './ui/SectionLabel.astro';
 
 const faqs = [
 	{
-		question: 'Heb ik nog recht op de Mijn VerbouwPremie?',
+		question: 'Wat is het verschil tussen een open avond en een vriendengroep?',
 		answer:
-			'Dat hangt af van uw inkomen en gezinssituatie. Sinds 1 maart 2026 gelden nieuwe inkomensgrenzen: alleenstaanden boven €42.340 en koppels boven €59.270 verliezen de verhoogde premie voor isolatie, maar behouden vaak nog recht op de vaste warmtepomp-subsidie van €1.500. Onder de grens komt u in aanmerking voor de verhoogde premie tot €4.500.',
+			'Bij een open avond schuif je aan bij andere fietsers die dezelfde avond geboekt hebben, ideaal als je solo komt of met één maat. Is er nog niemand ingeschreven op een datum? Dan kun je die hele avond in één keer reserveren als vriendengroep (max. 4 personen). Zo heb je de garage quasi voor jezelf.',
 	},
 	{
-		question: 'Werkt een warmtepomp met mijn huidige radiatoren?',
+		question: 'Moet ik mijn eigen gereedschap meebrengen?',
 		answer:
-			'In veel gevallen wel, vooral bij goed geïsoleerde woningen (EPC A/B). Bij matige of slechte isolatie kan een aanpassing van het verwarmingssysteem of extra isolatie nodig zijn. Onze erkende installateur beoordeelt dit tijdens de vrijblijvende rendementscheck.',
+			'Nee, absoluut niet. Jouw herstelstand is volledig uitgerust met professioneel gereedschap (Park Tool, Abbey Bike Tools). Je hoeft alleen je eigen, propere fiets mee te brengen.',
 	},
 	{
-		question: 'Wat als mijn woning niet goed geïsoleerd is?',
+		question: 'Ik heb twee linkerhanden. Is deze workshop wel geschikt voor mij?',
 		answer:
-			'Een warmtepomp is ook bij matige isolatie mogelijk, maar de efficiëntie en het rendement zijn lager. Soms is eerst bijkomende isolatie aan te raden. In onze simulator houden we rekening met uw EPC-situatie om een realistische inschatting te geven.',
+			'Juist wel! Omdat we met maximaal 4 personen werken, kijken we continu over je schouder mee. We leggen de techniek laagdrempelig uit en nemen de tijd tot je het zélf in de vingers hebt.',
+	},
+	{
+		question: 'Wat als de datum onverwacht niet lukt voor mij?',
+		answer:
+			'Tot 7 dagen voor de workshop kun je je inschrijving kosteloos verplaatsen naar een volgende editie. Omdat de plaatsen zo beperkt zijn (4 per avond), kunnen we korter op de datum helaas geen annuleringen meer aannemen tenzij je zelf een vervanger regelt.',
+	},
+	{
+		question: 'Welke dranken zijn inbegrepen?',
+		answer:
+			'We voorzien hoogwaardige specialty coffee bij de start en een selectie van uitstekende lokale speciaalbieren (of kwalitatieve alcoholvrije alternatieven/frisdrank) tijdens de pauze en de checkout.',
 	},
 ];
 ---
@@ -23,7 +33,7 @@ const faqs = [
 <section class="px-6 py-24 md:px-10">
 	<div class="mx-auto max-w-3xl">
 		<SectionLabel label="FAQ" dark />
-		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">VEELGESTELDE VRAGEN 2026</h2>
+		<h2 class="condensed-header mb-12 text-4xl md:text-5xl">VEELGESTELDE VRAGEN</h2>
 
 		<div class="space-y-4">
 			{faqs.map((faq) => (
